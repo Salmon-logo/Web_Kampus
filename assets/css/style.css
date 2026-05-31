@@ -1,0 +1,292 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    overflow-x:hidden;
+    color:white;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    border-right:1px solid rgba(255,255,255,0.1);
+    padding:20px;
+    animation:slideLeft 1s ease;
+}
+
+.logo{
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:40px;
+    color:#00c6ff;
+    text-shadow:0 0 20px #00c6ff;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin:15px 0;
+}
+
+.sidebar ul li a{
+    text-decoration:none;
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px;
+    border-radius:15px;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.sidebar ul li a::before{
+    content:'';
+    position:absolute;
+    width:0%;
+    height:100%;
+    left:0;
+    top:0;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    transition:0.5s;
+    z-index:-1;
+}
+
+.sidebar ul li a:hover::before{
+    width:100%;
+}
+
+.sidebar ul li a:hover{
+    transform:translateX(10px);
+    box-shadow:0 0 20px rgba(0,198,255,0.7);
+}
+
+/* MAIN */
+
+.main{
+    margin-left:260px;
+    padding:30px;
+}
+
+/* CARD */
+
+.card-modern{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    padding:30px;
+    backdrop-filter:blur(20px);
+    transition:0.5s;
+    overflow:hidden;
+    position:relative;
+}
+
+.card-modern:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 30px rgba(0,198,255,0.8);
+}
+
+.card-modern::before{
+    content:'';
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    top:-100px;
+    right:-100px;
+}
+
+/* ANIMATION */
+
+@keyframes slideLeft{
+    from{
+        transform:translateX(-100%);
+        opacity:0;
+    }
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+.form-control{
+
+    background:rgba(255,255,255,0.08);
+    border:none;
+    color:white;
+    height:50px;
+    border-radius:12px;
+}
+
+.form-control:focus{
+
+    background:rgba(255,255,255,0.1);
+    color:white;
+    box-shadow:0 0 15px #00c6ff;
+}
+
+.input-group button{
+
+    border-radius:12px;
+}
+.card-stat{
+
+    padding:30px;
+    border-radius:20px;
+    color:white;
+    text-align:center;
+    transition:0.4s;
+    backdrop-filter:blur(10px);
+}
+
+.card-stat:hover{
+
+    transform:translateY(-10px)
+    scale(1.03);
+}
+
+/* WARNA */
+
+.glow-blue{
+
+    background:linear-gradient(
+    45deg,
+    #00c6ff,
+    #0072ff
+    );
+
+    box-shadow:0 0 20px #00c6ff;
+}
+
+.glow-green{
+
+    background:linear-gradient(
+    45deg,
+    #00ff99,
+    #00cc66
+    );
+
+    box-shadow:0 0 20px #00ff99;
+}
+
+.glow-orange{
+
+    background:linear-gradient(
+    45deg,
+    #ff9966,
+    #ff5e62
+    );
+
+    box-shadow:0 0 20px #ff9966;
+}
+
+.glow-red{
+
+    background:linear-gradient(
+    45deg,
+    #ff416c,
+    #ff4b2b
+    );
+
+    box-shadow:0 0 20px #ff416c;
+}
+.sidebar{
+
+    width:250px;
+    height:100vh;
+
+    position:fixed;
+
+    background:rgba(0,0,0,0.7);
+
+    backdrop-filter:blur(20px);
+
+    padding-top:20px;
+
+    box-shadow:
+    0 0 20px rgba(0,255,255,0.2);
+
+    animation:slideSidebar 1s ease;
+}
+
+.sidebar ul{
+
+    list-style:none;
+    padding:0;
+}
+
+.sidebar ul li{
+
+    margin:10px;
+}
+
+.sidebar ul li a{
+
+    display:block;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:0.4s;
+}
+
+.sidebar ul li a:hover{
+
+    background:linear-gradient(
+    45deg,
+    #00c6ff,
+    #0072ff
+    );
+
+    transform:translateX(10px);
+
+    box-shadow:
+    0 0 15px #00c6ff;
+}
+
+.logo{
+
+    color:white;
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    text-shadow:
+    0 0 15px cyan;
+}
+
+@keyframes slideSidebar{
+
+    from{
+
+        transform:translateX(-100%);
+    }
+
+    to{
+
+        transform:translateX(0);
+    }
+
+}
