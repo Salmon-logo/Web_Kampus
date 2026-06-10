@@ -14,8 +14,6 @@ include '../config/Database.php';
 
 $search = "";
 
-/* ================= SEARCH ================= */
-
 if(isset($_GET['search'])){
 
     $search = mysqli_real_escape_string(
@@ -39,6 +37,8 @@ if(isset($_GET['search'])){
         dosen.nama LIKE '%$search%'
 
         OR dosen.nidn LIKE '%$search%'
+
+        OR dosen.email LIKE '%$search%'
 
         OR matkul.nama_matkul LIKE '%$search%'
 
@@ -72,7 +72,6 @@ if(isset($_GET['search'])){
 
 <div class="main">
 
-    <!-- HEADER -->
     <div class="d-flex justify-content-between align-items-center mb-4">
 
         <h1>Data Dosen</h1>
@@ -81,23 +80,18 @@ if(isset($_GET['search'])){
 
             <a href="../dashboard/index.php"
             class="btn btn-secondary">
-
                 Kembali Dashboard
-
             </a>
 
             <a href="tambah.php"
             class="btn btn-primary">
-
                 + Tambah Dosen
-
             </a>
 
         </div>
 
     </div>
 
-    <!-- SEARCH -->
     <form method="GET" class="mb-4">
 
         <div class="input-group">
@@ -106,7 +100,7 @@ if(isset($_GET['search'])){
             type="text"
             name="search"
             class="form-control"
-            placeholder="Cari NIDN, Nama Dosen, Mata Kuliah..."
+            placeholder="Cari NIDN, Nama Dosen, Email, Mata Kuliah..."
             value="<?= $search; ?>">
 
             <button
@@ -121,7 +115,6 @@ if(isset($_GET['search'])){
 
     </form>
 
-    <!-- TABEL -->
     <div class="card-modern">
 
         <table class="table table-dark table-hover align-middle">
@@ -133,7 +126,9 @@ if(isset($_GET['search'])){
                     <th>No</th>
                     <th>NIDN</th>
                     <th>Nama Dosen</th>
+                    <th>Email</th>
                     <th>Mata Kuliah</th>
+                    <th>Foto</th>
                     <th>Aksi</th>
 
                 </tr>
@@ -158,9 +153,44 @@ if(isset($_GET['search'])){
 
                     <td><?= $row['nama']; ?></td>
 
+                    <td><?= $row['email']; ?></td>
+
+                    <td>
+                        <?= $row['nama_matkul'] ?? '-'; ?>
+                    </td>
+
                     <td>
 
-                        <?= $row['nama_matkul'] ?? '-'; ?>
+                    <?php if(!empty($row['foto'])){ ?>
+
+                        <img
+                        src="../assets/uploads/<?= $row['foto']; ?>"
+                        width="80"
+                        height="80"
+                        style="
+                        object-fit:cover;
+                        border-radius:10px;
+                        border:2px solid #444;
+                        ">
+
+                    <?php } else { ?>
+
+                        <div style="
+                        width:80px;
+                        height:80px;
+                        background:#333;
+                        color:#fff;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        border-radius:10px;
+                        ">
+
+                            No Image
+
+                        </div>
+
+                    <?php } ?>
 
                     </td>
 
@@ -174,13 +204,28 @@ if(isset($_GET['search'])){
 
                         </a>
 
-                        <button
-                        onclick="hapusData(<?= $row['id']; ?>)"
+                        <a
+                        href="hapus.php?id=<?= $row['id']; ?>"
+                        onclick="return confirm('Yakin ingin menghapus data dosen ini?')"
                         class="btn btn-danger btn-sm">
 
                             Hapus
 
-                        </button>
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            <?php } ?>
+
+            <?php if(mysqli_num_rows($data) == 0){ ?>
+
+                <tr>
+
+                    <td colspan="7" class="text-center">
+
+                        Data dosen belum tersedia
 
                     </td>
 
@@ -195,35 +240,6 @@ if(isset($_GET['search'])){
     </div>
 
 </div>
-
-<script>
-
-function hapusData(id){
-
-    Swal.fire({
-
-        title: 'Hapus Data?',
-        text: 'Data yang dihapus tidak dapat dikembalikan.',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Ya, Hapus'
-
-    }).then((result)=>{
-
-        if(result.isConfirmed){
-
-            window.location =
-            'hapus.php?id=' + id;
-
-        }
-
-    });
-
-}
-
-</script>
 
 <?php include '../layouts/footer.php'; ?>
 

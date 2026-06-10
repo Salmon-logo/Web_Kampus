@@ -422,9 +422,15 @@ new Chart(ctx, {
 
 });
 
+
 </script>
 
 <?php include '../layouts/footer.php'; ?>
-
+<script>
+function toggleSidebar(){
+    document.querySelector('.sidebar')
+    .classList.toggle('active');
+}
+</script>
 </body>
 </html>

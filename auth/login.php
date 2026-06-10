@@ -13,120 +13,46 @@
 
 <style>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Poppins;
-}
-
 body{
     height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
     background:linear-gradient(135deg,#0f172a,#1e293b);
-    overflow:hidden;
 }
-
-/* FLOATING CIRCLE */
-
-.circle{
-    position:absolute;
-    border-radius:50%;
-    background:rgba(255,255,255,0.1);
-    animation:float 6s infinite ease-in-out;
-}
-
-.circle:nth-child(1){
-    width:300px;
-    height:300px;
-    top:-100px;
-    left:-100px;
-}
-
-.circle:nth-child(2){
-    width:200px;
-    height:200px;
-    bottom:-50px;
-    right:-50px;
-}
-
-/* LOGIN */
 
 .login-box{
-    width:400px;
+    width:420px;
     padding:40px;
-    background:rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.1);
-    backdrop-filter:blur(20px);
-    border-radius:25px;
+    background:rgba(255,255,255,.08);
+    border-radius:20px;
     color:white;
-    position:relative;
-    z-index:2;
-    animation:fadeIn 1s ease;
 }
 
 .login-box h2{
     text-align:center;
-    margin-bottom:30px;
+    margin-bottom:25px;
     color:#00c6ff;
-    text-shadow:0 0 20px #00c6ff;
 }
 
 .form-control{
-    background:rgba(255,255,255,0.1);
-    border:none;
-    color:white;
-    margin-bottom:20px;
+    margin-bottom:15px;
     height:50px;
-}
-
-.form-control:focus{
-    background:rgba(255,255,255,0.15);
-    color:white;
-    box-shadow:0 0 15px #00c6ff;
 }
 
 .btn-login{
     width:100%;
     height:50px;
     border:none;
-    border-radius:15px;
-    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    border-radius:10px;
+    background:#2563eb;
     color:white;
-    font-size:18px;
-    transition:0.4s;
 }
 
-.btn-login:hover{
-    transform:scale(1.05);
-    box-shadow:0 0 25px #00c6ff;
-}
-
-/* ANIMATION */
-
-@keyframes float{
-    0%{
-        transform:translateY(0px);
-    }
-    50%{
-        transform:translateY(30px);
-    }
-    100%{
-        transform:translateY(0px);
-    }
-}
-
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:scale(0.8);
-    }
-    to{
-        opacity:1;
-        transform:scale(1);
-    }
+.info{
+    margin-top:20px;
+    font-size:14px;
+    color:#cbd5e1;
 }
 
 </style>
@@ -134,30 +60,53 @@ body{
 </head>
 <body>
 
-<div class="circle"></div>
-<div class="circle"></div>
-
 <div class="login-box">
 
-    <h2>WEB KAMPUS</h2>
+<h2>
+<i class="fas fa-graduation-cap"></i>
+WEB KAMPUS
+</h2>
 
-    <form action="login_proses.php" method="POST">
+<form action="login_proses.php" method="POST">
 
-        <input type="text"
-        name="username"
-        class="form-control"
-        placeholder="Username">
+<input
+type="text"
+name="username"
+class="form-control"
+placeholder="Username / NIDN / NIM"
+required>
 
-        <input type="password"
-        name="password"
-        class="form-control"
-        placeholder="Password">
+<input
+type="password"
+name="password"
+class="form-control"
+placeholder="Password"
+required>
 
-        <button class="btn-login">
-            LOGIN
-        </button>
+<button type="submit" class="btn-login">
+LOGIN
+</button>
 
-    </form>
+</form>
+
+<div class="info">
+
+<b>Admin</b><br>
+Username : admin<br>
+
+<hr>
+
+<b>Dosen</b><br>
+Username : NIDN<br>
+Password Awal : NIDN
+
+<hr>
+
+<b>Mahasiswa</b><br>
+Username : NIM<br>
+Password Awal : NIM
+
+</div>
 
 </div>
 

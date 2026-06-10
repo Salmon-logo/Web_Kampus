@@ -85,6 +85,9 @@ if(isset($_GET['search']) && !empty($_GET['search'])){
 <?php include '../layouts/header.php'; ?>
 <?php include '../layouts/sidebar.php'; ?>
 
+<button class="menu-toggle" onclick="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+</button>
 <div class="main">
 
     <div class="d-flex justify-content-between align-items-center mb-4">

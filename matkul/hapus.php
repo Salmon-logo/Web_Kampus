@@ -1,19 +1,41 @@
 <?php
-
+session_start();
 include '../config/Database.php';
 
-$id = $_GET['id'];
+/* =========================
+   CEK LOGIN ADMIN
+========================= */
+if (!isset($_SESSION['admin']) || $_SESSION['admin']['role'] != "admin") {
+    header("Location: ../auth/login.php");
+    exit;
+}
 
-$query = mysqli_query($conn,
-"DELETE FROM matkul
-WHERE id='$id'");
+/* =========================
+   AMBIL ID
+========================= */
+$id = $_GET['id'] ?? null;
 
-if($query){
+if ($id) {
 
+    $id = mysqli_real_escape_string($conn, $id);
+
+    /* OPTIONAL: kalau ada relasi (krs / pengajaran), bisa dicek dulu */
+    // mysqli_query($conn, "DELETE FROM pengajaran WHERE matkul_id='$id'");
+
+    /* HAPUS DATA MATA KULIAH */
+    $query = mysqli_query($conn, "
+        DELETE FROM matkul
+        WHERE id='$id'
+    ");
+
+    if ($query) {
+        header("Location: index.php?msg=hapus_sukses");
+        exit;
+    } else {
+        echo "❌ Gagal menghapus data mata kuliah";
+    }
+
+} else {
     header("Location: index.php");
-
-}else{
-
-    echo "Gagal hapus";
-
+    exit;
 }

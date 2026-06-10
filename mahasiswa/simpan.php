@@ -2,118 +2,109 @@
 
 include '../config/Database.php';
 
-// ================= AMBIL DATA =================
+/*
+|--------------------------------------------------------------------------
+| AMBIL DATA
+|--------------------------------------------------------------------------
+*/
 
-$nim      = $_POST['nim'];
-$nama     = $_POST['nama'];
-$jurusan  = $_POST['jurusan'];
+$nim      = mysqli_real_escape_string($conn,$_POST['nim']);
+$nama     = mysqli_real_escape_string($conn,$_POST['nama']);
+$jurusan  = mysqli_real_escape_string($conn,$_POST['jurusan']);
 
+/*
+|--------------------------------------------------------------------------
+| PASSWORD AWAL = NIM
+|--------------------------------------------------------------------------
+*/
 
-// ================= FOTO =================
+$password = password_hash(
+    $nim,
+    PASSWORD_DEFAULT
+);
 
-$foto = $_FILES['foto']['name'];
-$tmp  = $_FILES['foto']['tmp_name'];
+$wajib_ganti_password = 1;
 
+/*
+|--------------------------------------------------------------------------
+| UPLOAD FOTO
+|--------------------------------------------------------------------------
+*/
 
-// cek apakah foto dipilih
-if($foto != ''){
+$namaFoto = '';
 
-    // ambil ekstensi file
-    $extensi = strtolower(pathinfo($foto, PATHINFO_EXTENSION));
+if(isset($_FILES['foto']) && $_FILES['foto']['error'] == 0){
 
-    // format yang diizinkan
-    $allowed = ['jpg', 'jpeg', 'png'];
+    $foto = $_FILES['foto']['name'];
+    $tmp  = $_FILES['foto']['tmp_name'];
 
-    // validasi format
-    if(!in_array($extensi, $allowed)){
+    $extensi = strtolower(
+        pathinfo(
+            $foto,
+            PATHINFO_EXTENSION
+        )
+    );
+
+    $allowed = ['jpg','jpeg','png'];
+
+    if(!in_array($extensi,$allowed)){
 
         echo "
         <script>
-            alert('Format foto harus JPG, JPEG, atau PNG');
-            window.history.back();
+        alert('Format foto harus JPG, JPEG atau PNG');
+        window.history.back();
         </script>
         ";
 
         exit;
     }
 
-    // nama unik file
-    $namaFoto = time() . '-' . $foto;
+    $namaFoto = time().'_'.$foto;
 
-    // lokasi upload
-    $upload = '../assets/uploads/' . $namaFoto;
-
-    // upload file
-    move_uploaded_file($tmp, $upload);
-
-}else{
-
-    // jika tidak upload foto
-    $namaFoto = '';
-
+    move_uploaded_file(
+        $tmp,
+        '../assets/uploads/'.$namaFoto
+    );
 }
 
+/*
+|--------------------------------------------------------------------------
+| SIMPAN DATA
+|--------------------------------------------------------------------------
+*/
 
-// ================= SIMPAN DATABASE =================
-
-$query = mysqli_query($conn, "
-
-    INSERT INTO mahasiswa
-    (
-        nim,
-        nama,
-        jurusan,
-        foto
-    )
-
-    VALUES
-    (
-        '$nim',
-        '$nama',
-        '$jurusan',
-        '$namaFoto'
-    )
-
-");
-
-
-// ================= HASIL =================
-
-if($query){
-
-    echo "
-    <script>
-        alert('Data mahasiswa berhasil disimpan');
-        window.location='index.php';
-    </script>
-    ";
-
-}else{
-
-    echo "
-    <script>
-        alert('Gagal simpan data');
-        window.history.back();
-    </script>
-    ";
-
-}
-$query = mysqli_query($conn, "
-
+$query = mysqli_query($conn,"
 INSERT INTO mahasiswa
 (
     nim,
     nama,
     jurusan,
-    foto
+    foto,
+    password,
+    wajib_ganti_password
 )
-
 VALUES
 (
     '$nim',
     '$nama',
     '$jurusan',
-    '$namaFoto'
+    '$namaFoto',
+    '$password',
+    '$wajib_ganti_password'
 )
-
 ");
+
+if($query){
+
+    echo "
+    <script>
+    alert('Mahasiswa berhasil ditambahkan');
+    window.location='index.php';
+    </script>
+    ";
+
+}else{
+
+    echo mysqli_error($conn);
+}
+?>

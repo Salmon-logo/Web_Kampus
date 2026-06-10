@@ -100,6 +100,22 @@ if(!isset($_SESSION['admin'])){
             </div>
 
         </div>
+<div class="col-md-4 mb-4">
+
+    <div class="card-stat glow-purple">
+
+        <h3>KHS</h3>
+
+        <a href="khs.php"
+        class="btn btn-light mt-3">
+
+            Lihat Laporan
+
+        </a>
+
+    </div>
+
+</div>
 
         <!-- PEMBAYARAN -->
         <div class="col-md-4 mb-4">

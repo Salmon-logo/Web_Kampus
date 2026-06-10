@@ -2,7 +2,7 @@
 // hash.php
 // Generate password hash otomatis
 
-$password = ""; // ganti dengan password yang diinginkan
+$password = "NONA18"; // ganti dengan password yang diinginkan
 
 $hash = password_hash($password, PASSWORD_DEFAULT);
 

@@ -2,9 +2,7 @@
 
 session_start();
 
-if(
-    !isset($_SESSION['admin'])
-){
+if (!isset($_SESSION['admin'])) {
     header("Location: ../auth/login.php");
     exit;
 }
@@ -17,239 +15,270 @@ if(isset($_GET['search'])){
 
     $search = mysqli_real_escape_string(
         $conn,
-        $_GET['search']
+        trim($_GET['search'])
     );
 
-    $data = mysqli_query($conn, "
-
+    $query = "
     SELECT
-
-    pembayaran.*,
-    mahasiswa.nama
-
+        pembayaran.*,
+        mahasiswa.nama
     FROM pembayaran
-
     JOIN mahasiswa
-    ON pembayaran.mahasiswa_id = mahasiswa.id
-
-    WHERE mahasiswa.nama
-    LIKE '%$search%'
-
+        ON pembayaran.mahasiswa_id = mahasiswa.id
+    WHERE mahasiswa.nama LIKE '%$search%'
     ORDER BY pembayaran.id DESC
-
-    ");
+    ";
 
 }else{
 
-    $data = mysqli_query($conn, "
-
+    $query = "
     SELECT
-
-    pembayaran.*,
-    mahasiswa.nama
-
+        pembayaran.*,
+        mahasiswa.nama
     FROM pembayaran
-
     JOIN mahasiswa
-    ON pembayaran.mahasiswa_id = mahasiswa.id
-
+        ON pembayaran.mahasiswa_id = mahasiswa.id
     ORDER BY pembayaran.id DESC
-
-    ");
-
+    ";
 }
+
+$data = mysqli_query($conn,$query);
+
+$totalPembayaran = mysqli_num_rows($data);
+
+mysqli_data_seek($data,0);
+
+include '../layouts/header.php';
+include '../layouts/sidebar.php';
 
 ?>
 
-<?php include '../layouts/header.php'; ?>
-<?php include '../layouts/sidebar.php'; ?>
-
 <div class="main">
 
-    <!-- HEADER -->
+    <div class="container-fluid">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="row mb-4">
 
-        <h1>Pembayaran Mahasiswa</h1>
+            <div class="col-md-8">
 
-        <div class="d-flex gap-2">
+                <h2 class="fw-bold">
+                    Pembayaran Mahasiswa
+                </h2>
 
-            <a href="../dashboard/index.php"
-            class="btn btn-secondary">
+                <p class="text-muted">
+                    Kelola seluruh pembayaran mahasiswa
+                </p>
 
-                Kembali Dashboard
+            </div>
 
-            </a>
+            <div class="col-md-4 text-end">
 
-            <a href="bayar.php"
-            class="btn btn-primary">
+                <a href="../dashboard/index.php"
+                class="btn btn-secondary">
 
-                + Tambah Pembayaran
+                    Dashboard
 
-            </a>
+                </a>
 
-        </div>
+                <a href="bayar.php"
+                class="btn btn-primary">
 
-    </div>
+                    + Tambah Pembayaran
 
-    <!-- SEARCH -->
+                </a>
 
-    <form method="GET" class="mb-4">
-
-        <div class="input-group">
-
-            <input
-            type="text"
-            name="search"
-            class="form-control"
-            placeholder="Cari Mahasiswa..."
-            value="<?= $search; ?>">
-
-            <button
-            type="submit"
-            class="btn btn-primary">
-
-                Search
-
-            </button>
+            </div>
 
         </div>
 
-    </form>
+        <div class="row mb-4">
 
-    <!-- TABLE -->
+            <div class="col-md-3">
 
-    <div class="card-modern">
+                <div class="card shadow border-0">
 
-        <table class="table table-dark table-hover align-middle">
+                    <div class="card-body">
 
-            <thead>
+                        <h6 class="text-muted">
+                            Total Pembayaran
+                        </h6>
 
-                <tr>
+                        <h2 class="fw-bold text-primary">
+                            <?= $totalPembayaran ?>
+                        </h2>
 
-                    <th>No</th>
-                    <th>Mahasiswa</th>
-                    <th>Tanggal</th>
-                    <th>Nominal</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
+                    </div>
 
-                </tr>
+                </div>
 
-            </thead>
+            </div>
 
-            <tbody>
+        </div>
 
-            <?php
+        <div class="card shadow border-0">
 
-            $no = 1;
+            <div class="card-header bg-white">
 
-            while($row = mysqli_fetch_assoc($data)){
+                <form method="GET">
 
-            ?>
+                    <div class="input-group">
 
-                <tr>
-
-                    <td><?= $no++; ?></td>
-
-                    <td><?= $row['nama']; ?></td>
-
-                    <td><?= date('d-m-Y', strtotime($row['tanggal'])); ?></td>
-
-                    <td>
-
-                        <strong>
-
-                        Rp <?= number_format($row['nominal'], 0, ',', '.'); ?>
-
-                        </strong>
-
-                    </td>
-
-                    <td>
-
-                        <?php if($row['status'] == "Lunas"){ ?>
-
-                            <span class="badge bg-success">
-
-                                Lunas
-
-                            </span>
-
-                        <?php } else { ?>
-
-                            <span class="badge bg-danger">
-
-                                Belum Lunas
-
-                            </span>
-
-                        <?php } ?>
-
-                    </td>
-
-                    <td>
-
-                        <a
-                        href="edit.php?id=<?= $row['id']; ?>"
-                        class="btn btn-warning btn-sm">
-
-                            Edit
-
-                        </a>
+                        <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Cari mahasiswa..."
+                        value="<?= htmlspecialchars($search); ?>">
 
                         <button
-                        onclick="hapusData(<?= $row['id']; ?>)"
-                        class="btn btn-danger btn-sm">
+                        type="submit"
+                        class="btn btn-primary">
 
-                            Hapus
+                            Search
 
                         </button>
 
-                    </td>
+                    </div>
 
-                </tr>
+                </form>
 
-            <?php } ?>
+            </div>
 
-            </tbody>
+            <div class="card-body">
 
-        </table>
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>No</th>
+                                <th>Mahasiswa</th>
+                                <th>Tanggal</th>
+                                <th>Nominal</th>
+                                <th>Status</th>
+                                <th width="180">Aksi</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        <?php
+
+                        $no = 1;
+
+                        if(mysqli_num_rows($data) > 0){
+
+                            while($row = mysqli_fetch_assoc($data)){
+
+                        ?>
+
+                            <tr>
+
+                                <td><?= $no++; ?></td>
+
+                                <td>
+                                    <strong>
+                                        <?= htmlspecialchars($row['nama']); ?>
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <?= date('d-m-Y',strtotime($row['tanggal'])); ?>
+                                </td>
+
+                                <td>
+
+                                    <span class="fw-bold text-success">
+
+                                        Rp <?= number_format($row['nominal'],0,',','.'); ?>
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                <?php if($row['status']=="Lunas"){ ?>
+
+                                    <span class="badge bg-success">
+
+                                        Lunas
+
+                                    </span>
+
+                                <?php }else{ ?>
+
+                                    <span class="badge bg-danger">
+
+                                        Belum Lunas
+
+                                    </span>
+
+                                <?php } ?>
+
+                                </td>
+
+                                <td>
+
+                                    <a
+                                    href="edit.php?id=<?= $row['id']; ?>"
+                                    class="btn btn-warning btn-sm">
+
+                                        Edit
+
+                                    </a>
+
+                                    <a
+                                    href="hapus.php?id=<?= $row['id']; ?>"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Yakin ingin menghapus data ini?')">
+
+                                        Hapus
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        <?php
+
+                            }
+
+                        }else{
+
+                        ?>
+
+                            <tr>
+
+                                <td colspan="6"
+                                class="text-center text-muted">
+
+                                    Data pembayaran belum tersedia
+
+                                </td>
+
+                            </tr>
+
+                        <?php } ?>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
 </div>
 
-<script>
-
-function hapusData(id){
-
-    Swal.fire({
-
-        title: 'Hapus Pembayaran?',
-        text: 'Data yang dihapus tidak dapat dikembalikan.',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Ya, Hapus'
-
-    }).then((result)=>{
-
-        if(result.isConfirmed){
-
-            window.location =
-            'hapus.php?id=' + id;
-
-        }
-
-    });
-
-}
-
-</script>
-
 <?php include '../layouts/footer.php'; ?>
-
-</body>
-</html>

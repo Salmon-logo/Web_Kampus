@@ -220,8 +220,11 @@ function toggleMenu(menuId) {
 }
 
 .submenu{
-    display: none;
-    background: #0b1220;
+    display:none;
+    background:#0b1220;
+    border-radius:10px;
+    margin-top:5px;
+}
 }
 
 .submenu li a{
